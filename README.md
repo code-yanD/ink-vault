@@ -71,3 +71,24 @@ Durante o desenvolvimento deste projeto foram utilizados conceitos como:
 🚧 Projeto em desenvolvimento.
 
 Novas funcionalidades serão adicionadas conforme a evolução dos estudos, incluindo melhorias na interface, gerenciamento de múltiplos projetos, histórico de sessões, persistência em banco de dados e autenticação.
+
+## Roadmap
+
+### Versão 1.0
+- [x] Cadastro de projeto
+- [x] Consulta de projeto
+- [x] Adicionar sessão
+- [x] Remover sessão
+
+### Versão 1.1
+- [ ] Histórico de sessões
+- [ ] Dashboard
+- [ ] Melhorias na interface
+
+### Versão 2.0
+- [ ] Múltiplos projetos
+- [ ] Persistência em banco de dados
+
+### Versão 3.0
+- [ ] React
+- [ ] Spring Boot
