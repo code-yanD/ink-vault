@@ -12,8 +12,10 @@ Este projeto foi desenvolvido como projeto pessoal durante a graduação em **An
 - Consulta das informações do projeto
 - Adição de sessões
 - Remoção de sessões
-- Controle da quantidade de sessões realizadas
-- Controle do valor total investido
+- Histórico de sessões
+- Registro de data, valor, duração e observações de cada sessão
+- Controle automático da quantidade de sessões realizadas
+- Controle automático do valor total investido
 - Navegação entre páginas
 - Armazenamento temporário utilizando `sessionStorage`
 
@@ -59,8 +61,10 @@ Durante o desenvolvimento deste projeto foram utilizados conceitos como:
 - Classes
 - Encapsulamento
 - Atributos privados
+- Arrays e Objetos
 - Manipulação do DOM
-- sessionStorage
+- `sessionStorage`
+- `JSON.stringify()` e `JSON.parse()`
 - Validação de dados
 - Organização de arquivos
 
@@ -70,7 +74,9 @@ Durante o desenvolvimento deste projeto foram utilizados conceitos como:
 
 🚧 Projeto em desenvolvimento.
 
-Novas funcionalidades serão adicionadas conforme a evolução dos estudos, incluindo melhorias na interface, gerenciamento de múltiplos projetos, histórico de sessões, persistência em banco de dados e autenticação.
+Novas funcionalidades serão adicionadas conforme a evolução dos estudos, incluindo melhorias na interface, gerenciamento de múltiplos projetos, persistência em banco de dados, autenticação e migração para React e Spring Boot.
+
+---
 
 ## Roadmap
 
@@ -81,14 +87,26 @@ Novas funcionalidades serão adicionadas conforme a evolução dos estudos, incl
 - [x] Remover sessão
 
 ### Versão 1.1
-- [ ] Histórico de sessões
-- [ ] Dashboard
+- [x] Histórico de sessões
+- [x] Registro de data da sessão
+- [x] Registro do valor da sessão
+- [x] Registro de observações
+- [x] Registro da duração da sessão
+- [x] Atualização automática do valor total investido
+
+### Versão 1.2
+- [ ] Dashboard do projeto
 - [ ] Melhorias na interface
+- [ ] Edição de sessões
+- [ ] Exclusão individual de sessões
 
 ### Versão 2.0
 - [ ] Múltiplos projetos
 - [ ] Persistência em banco de dados
+- [ ] Upload de imagens das tatuagens
 
 ### Versão 3.0
 - [ ] React
 - [ ] Spring Boot
+- [ ] API REST
+- [ ] Autenticação de usuários
