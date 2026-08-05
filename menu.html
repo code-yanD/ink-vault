@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>InkVault - Menu Principal</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+<div class="container">
+
+    <script>
+        function verificarSessao() {
+            if (sessionStorage.getItem("email") == null) {
+                location.replace("index.html");
+            }
+        }
+
+        verificarSessao();
+        window.addEventListener("pageshow", verificarSessao);
+    </script>
+
+    <h1>InkVault</h1>
+
+    <h2>Menu Principal</h2>
+
+    <p>
+        <a href="javascript:location.assign('cadastrarProjeto.html');">
+            Cadastrar Projeto
+        </a>
+    </p>
+
+    <p>
+        <a href="javascript:location.assign('adicionarSessao.html');">
+            Adicionar Sessão
+        </a>
+    </p>
+
+    <p>
+        <a href="javascript:location.assign('removerSessao.html');">
+            Remover Sessão
+        </a>
+    </p>
+
+    <p>
+        <a href="javascript:location.assign('consultarProjeto.html');">
+            Consultar Projeto
+        </a>
+    </p>
+
+    <p>
+        <a href="javascript:voltarLogin();">
+            Voltar ao Login
+        </a>
+    </p>
+
+    <p>
+        <button type="button" onclick="encerrar()">
+            Encerrar
+        </button>
+    </p>
+
+</div>
+
+<script>
+
+function voltarLogin(){
+    sessionStorage.removeItem("email");
+    sessionStorage.removeItem("senha");
+    location.assign("index.html");
+}
+
+function encerrar(){
+    sessionStorage.removeItem("email");
+    sessionStorage.removeItem("senha");
+    location.replace("encerramento.html");
+}
+
+</script>
+
+</body>
+</html>

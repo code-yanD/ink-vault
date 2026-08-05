@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <link rel="stylesheet" href="css/style.css">
+    <meta charset="UTF-8">
+    <title>Adicionar Sessão</title>
+    <script type="text/javascript" src="js/projetotattoo.js"></script>
+</head>
+
+<body>
+
+<div class="container">
+
+    <script>
+        function verificarSessao() {
+            if (sessionStorage.getItem("email") == null) {
+                location.replace("index.html");
+            }
+        }
+
+        verificarSessao();
+        window.addEventListener("pageshow", verificarSessao);
+    </script>
+
+    <h1>Adicionar Sessão</h1>
+
+    <p>
+        <label for="txtValor">
+            Valor da sessão (R$):
+        </label>
+        <input id="txtValor" type="text" autofocus>
+    </p>
+
+    <p id="txtMensagem"></p>
+
+    <p>
+        <button type="button" onclick="history.back()">
+            Retornar
+        </button>
+
+        <button type="button" onclick="adicionarSessao()">
+            Gravar
+        </button>
+    </p>
+
+    <script>
+
+        function adicionarSessao(){
+
+            let mensagem;
+
+            if(document.getElementById("txtValor").value == ""){
+                mensagem = "Preencha o valor da sessão.";
+                document.getElementById("txtValor").focus();
+            }
+            else if(isNaN(document.getElementById("txtValor").value)){
+                mensagem = "Digite um valor numérico.";
+                document.getElementById("txtValor").focus();
+            }
+            else if(sessionStorage.getItem("nomeProjeto") == null){
+                mensagem = "Erro ao adicionar sessão. Cadastre um projeto primeiro!";
+            }
+            else{
+
+                const projeto = new ProjetoTattoo();
+
+                projeto.adicionarSessao(
+                    Number(document.getElementById("txtValor").value)
+                );
+
+                mensagem = "Sessão adicionada com sucesso.";
+            }
+
+            document.getElementById("txtMensagem").innerHTML =
+                "<b>" + mensagem + "</b>";
+
+        }
+
+    </script>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <link rel="stylesheet" href="css/style.css">
+    <meta charset="UTF-8">
+    <title>InkVault - Login</title>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>InkVault</h1>
+    <h2>Acesso ao Sistema</h2>
+
+    <p>
+        <label for="txtEmail">E-mail:</label>
+        <input type="text" id="txtEmail" autocomplete="off" autofocus>
+    </p>
+
+    <p>
+        <label for="txtSenha">Senha:</label>
+        <input type="password" id="txtSenha">
+    </p>
+
+    <p id="txtMensagem"></p>
+
+    <p>
+        <button type="button" onclick="entrar()">
+            Entrar
+        </button>
+
+        <button type="button" onclick="encerrar()">
+            Encerrar
+        </button>
+    </p>
+
+    <script>
+
+        function entrar(){
+
+            let mensagem;
+
+            if(document.getElementById("txtEmail").value == ""){
+
+                mensagem = "Preencha o e-mail.";
+                document.getElementById("txtEmail").focus();
+
+            }else if(document.getElementById("txtSenha").value == ""){
+
+                mensagem = "Preencha a senha.";
+                document.getElementById("txtSenha").focus();
+
+            }else if(document.getElementById("txtEmail").value != "admin@inkvault.com" ||
+                     document.getElementById("txtSenha").value != "teste"){
+
+                mensagem = "E-mail ou senha inválidos.";
+                document.getElementById("txtSenha").focus();
+
+            }else{
+
+                sessionStorage.setItem("email", document.getElementById("txtEmail").value);
+                sessionStorage.setItem("senha", document.getElementById("txtSenha").value);
+
+                location.assign("menu.html");
+                return;
+
+            }
+
+            document.getElementById("txtMensagem").innerHTML =
+                "<b>" + mensagem + "</b>";
+
+        }
+
+        function encerrar(){
+
+            sessionStorage.removeItem("email");
+            sessionStorage.removeItem("senha");
+
+            location.replace("encerramento.html");
+
+        }
+
+    </script>
+
+</div>
+
+</body>
+</html>

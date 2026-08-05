@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <link rel="stylesheet" href="css/style.css">
+    <meta charset="UTF-8">
+    <title>Remover Sessão</title>
+    <script type="text/javascript" src="js/projetotattoo.js"></script>
+</head>
+
+<body>
+
+<div class="container">
+
+    <script>
+        function verificarSessao() {
+            if (sessionStorage.getItem("email") == null) {
+                location.replace("index.html");
+            }
+        }
+
+        verificarSessao();
+        window.addEventListener("pageshow", verificarSessao);
+    </script>
+
+    <h1>Remover Sessão</h1>
+
+    <p>
+        <label for="txtValor">
+            Valor da sessão a remover (R$):
+        </label>
+        <input id="txtValor" type="text" autofocus>
+    </p>
+
+    <p id="txtMensagem"></p>
+
+    <p>
+        <button type="button" onclick="history.back()">
+            Retornar
+        </button>
+
+        <button type="button" onclick="removerSessao()">
+            Gravar
+        </button>
+    </p>
+
+    <script>
+
+        function removerSessao() {
+
+            let mensagem;
+
+            if (document.getElementById("txtValor").value == "") {
+
+                mensagem = "Preencha o valor da sessão.";
+                document.getElementById("txtValor").focus();
+
+            } else if (isNaN(document.getElementById("txtValor").value)) {
+
+                mensagem = "Digite um valor numérico.";
+                document.getElementById("txtValor").focus();
+
+            } else if (sessionStorage.getItem("nomeProjeto") == null) {
+
+                mensagem = "Erro ao remover sessão. Cadastre um projeto primeiro!";
+
+            } else {
+
+                const projeto = new ProjetoTattoo();
+
+                if (projeto.removerSessao(
+                    Number(document.getElementById("txtValor").value)
+                )) {
+
+                    mensagem = "Sessão removida com sucesso.";
+
+                } else {
+
+                    mensagem = "Não é possível remover mais sessões.";
+
+                }
+
+            }
+
+            document.getElementById("txtMensagem").innerHTML =
+                "<b>" + mensagem + "</b>";
+
+        }
+
+    </script>
+
+</div>
+
+</body>
+</html>

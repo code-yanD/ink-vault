@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <link rel="stylesheet" href="css/style.css">
+    <meta charset="UTF-8">
+    <title>Consultar Projeto</title>
+    <script type="text/javascript" src="js/projetotattoo.js"></script>
+</head>
+
+<body>
+    <div class="container">
+
+        <script>
+            function verificarSessao() {
+                if (sessionStorage.getItem("email") == null) {
+                    location.replace("index.html");
+                }
+            }
+
+            verificarSessao();
+            window.addEventListener("pageshow", verificarSessao);
+        </script>
+
+        <h1>Consultar Projeto</h1>
+
+        <p>
+            <label for="txtNomeProjeto">Nome do Projeto:</label>
+            <br>
+            <input type="text" id="txtNomeProjeto" disabled>
+        </p>
+
+        <p>
+            <label for="txtRegiaoCorpo">Região do Corpo:</label>
+            <br>
+            <input type="text" id="txtRegiaoCorpo" disabled>
+        </p>
+
+        <p>
+            <label for="txtEstilo">Estilo da Tatuagem:</label>
+            <br>
+            <input type="text" id="txtEstilo" disabled>
+        </p>
+
+        <p>
+            <label for="txtTatuador">Tatuador:</label>
+            <br>
+            <input type="text" id="txtTatuador" disabled>
+        </p>
+
+        <p>
+            <label for="txtSessoes">Quantidade de Sessões:</label>
+            <br>
+            <input type="text" id="txtSessoes" disabled>
+        </p>
+
+        <p>
+            <label for="txtValorInvestido">Valor Investido (R$):</label>
+            <br>
+            <input type="text" id="txtValorInvestido" disabled>
+        </p>
+
+        <p id="txtMensagem"></p>
+
+        <p>
+            <button type="button" onclick="history.back()" autofocus>
+                Retornar
+            </button>
+        </p>
+
+        <script>
+
+            if(sessionStorage.getItem("nomeProjeto") == null){
+
+                document.getElementById("txtMensagem").innerHTML =
+                    "<b>Projeto ainda não cadastrado.</b>";
+
+            }else{
+
+                const projeto = new ProjetoTattoo();
+
+                projeto.coletarDados();
+
+                let dados = projeto.getDados();
+
+                document.getElementById("txtNomeProjeto").value = dados.nomeProjeto;
+                document.getElementById("txtRegiaoCorpo").value = dados.regiaoCorpo;
+                document.getElementById("txtEstilo").value = dados.estilo;
+                document.getElementById("txtTatuador").value = dados.tatuador;
+                document.getElementById("txtSessoes").value = dados.sessoes;
+                document.getElementById("txtValorInvestido").value = dados.valorInvestido;
+
+            }
+
+        </script>
+
+    </div>
+</body>
+</html>
