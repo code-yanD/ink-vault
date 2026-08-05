@@ -11,72 +11,116 @@
 
 <div class="container">
 
-    <script>
-        function verificarSessao() {
-            if (sessionStorage.getItem("email") == null) {
-                location.replace("index.html");
-            }
-        }
+<script>
 
-        verificarSessao();
-        window.addEventListener("pageshow", verificarSessao);
-    </script>
+function verificarSessao(){
 
-    <h1>Adicionar Sessão</h1>
+    if(sessionStorage.getItem("email") == null){
+        location.replace("index.html");
+    }
 
-    <p>
-        <label for="txtValor">
-            Valor da sessão (R$):
-        </label>
-        <input id="txtValor" type="text" autofocus>
-    </p>
+}
 
-    <p id="txtMensagem"></p>
+verificarSessao();
+window.addEventListener("pageshow", verificarSessao);
 
-    <p>
-        <button type="button" onclick="history.back()">
-            Retornar
-        </button>
+</script>
 
-        <button type="button" onclick="adicionarSessao()">
-            Gravar
-        </button>
-    </p>
+<h1>Adicionar Sessão</h1>
 
-    <script>
+<p>
+    <label for="txtData">Data da Sessão:</label><br>
+    <input id="txtData" type="date" autofocus>
+</p>
 
-        function adicionarSessao(){
+<p>
+    <label for="txtValor">Valor da Sessão (R$):</label><br>
+    <input id="txtValor" type="text">
+</p>
 
-            let mensagem;
+<p>
+    <label for="txtObservacao">Observação:</label><br>
+    <input id="txtObservacao" type="text">
+</p>
 
-            if(document.getElementById("txtValor").value == ""){
-                mensagem = "Preencha o valor da sessão.";
-                document.getElementById("txtValor").focus();
-            }
-            else if(isNaN(document.getElementById("txtValor").value)){
-                mensagem = "Digite um valor numérico.";
-                document.getElementById("txtValor").focus();
-            }
-            else if(sessionStorage.getItem("nomeProjeto") == null){
-                mensagem = "Erro ao adicionar sessão. Cadastre um projeto primeiro!";
-            }
-            else{
+<p>
+    <label for="txtDuracao">Duração:</label><br>
+    <input id="txtDuracao" type="text" placeholder="Ex.: 6 horas">
+</p>
 
-                const projeto = new ProjetoTattoo();
+<p id="txtMensagem"></p>
 
-                projeto.adicionarSessao(
-                    Number(document.getElementById("txtValor").value)
-                );
+<p>
+    <button type="button" onclick="history.back()">
+        Retornar
+    </button>
 
-                mensagem = "Sessão adicionada com sucesso.";
-            }
+    <button type="button" onclick="adicionarSessao()">
+        Gravar
+    </button>
+</p>
 
-            document.getElementById("txtMensagem").innerHTML =
-                "<b>" + mensagem + "</b>";
+<script>
 
-        }
+function adicionarSessao(){
 
-    </script>
+    let mensagem;
+
+    if(document.getElementById("txtData").value == ""){
+
+        mensagem = "Informe a data da sessão.";
+        document.getElementById("txtData").focus();
+
+    }else if(document.getElementById("txtValor").value == ""){
+
+        mensagem = "Informe o valor da sessão.";
+        document.getElementById("txtValor").focus();
+
+    }else if(isNaN(document.getElementById("txtValor").value)){
+
+        mensagem = "O valor deve ser numérico.";
+        document.getElementById("txtValor").focus();
+
+    }else if(document.getElementById("txtObservacao").value == ""){
+
+        mensagem = "Informe uma observação.";
+        document.getElementById("txtObservacao").focus();
+
+    }else if(document.getElementById("txtDuracao").value == ""){
+
+        mensagem = "Informe a duração da sessão.";
+        document.getElementById("txtDuracao").focus();
+
+    }else if(sessionStorage.getItem("nomeProjeto") == null){
+
+        mensagem = "Erro ao adicionar sessão. Cadastre um projeto primeiro!";
+
+    }else{
+
+        const projeto = new ProjetoTattoo();
+
+        projeto.adicionarSessao(
+
+            Number(document.getElementById("txtValor").value),
+
+            document.getElementById("txtData").value,
+
+            document.getElementById("txtObservacao").value,
+
+            document.getElementById("txtDuracao").value
+
+        );
+
+        mensagem = "Sessão adicionada com sucesso.";
+
+    }
+
+    document.getElementById("txtMensagem").innerHTML =
+        "<b>" + mensagem + "</b>";
+
+}
+
+</script>
 
 </div>
 

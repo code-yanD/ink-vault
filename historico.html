@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <link rel="stylesheet" href="css/style.css">
+    <meta charset="UTF-8">
+    <title>Histórico de Sessões</title>
+    <script type="text/javascript" src="js/projetotattoo.js"></script>
+</head>
+
+<body>
+
+<div class="container">
+
+<script>
+
+function verificarSessao(){
+
+    if(sessionStorage.getItem("email") == null){
+        location.replace("../index.html");
+    }
+
+}
+
+verificarSessao();
+window.addEventListener("pageshow", verificarSessao);
+
+</script>
+
+<h1>Histórico de Sessões</h1>
+
+<div id="historico"></div>
+
+<p>
+    <button type="button" onclick="history.back()">
+        Retornar
+    </button>
+</p>
+
+<script>
+
+const projeto = new ProjetoTattoo();
+
+projeto.coletarDados();
+
+const dados = projeto.getDados();
+
+let texto = "";
+
+if(dados.historicoSessoes.length == 0){
+
+    texto = "<p><b>Nenhuma sessão cadastrada.</b></p>";
+
+}else{
+
+    for(let i = 0; i < dados.historicoSessoes.length; i++){
+
+        texto +=
+        "<p>" +
+        "<b>Sessão " + (i + 1) + "</b><br><br>" +
+
+        "<b>Data:</b> " + dados.historicoSessoes[i].data + "<br>" +
+
+        "<b>Valor:</b> R$ " + dados.historicoSessoes[i].valor + "<br>" +
+
+        "<b>Observação:</b> " + dados.historicoSessoes[i].observacao + "<br>" +
+
+        "<b>Duração:</b> " + dados.historicoSessoes[i].duracao +
+
+        "</p><hr>";
+
+    }
+
+}
+
+document.getElementById("historico").innerHTML = texto;
+
+</script>
+
+</div>
+
+</body>
+</html>

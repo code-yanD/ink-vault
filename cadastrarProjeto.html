@@ -12,64 +12,68 @@
 <div class="container">
 
 <script>
-    function verificarSessao() {
-        if (sessionStorage.getItem("email") == null) {
-            location.replace("index.html");
-        }
-    }
 
-    verificarSessao();
-    window.addEventListener("pageshow", verificarSessao);
+function verificarSessao(){
+    if(sessionStorage.getItem("email") == null){
+        location.replace("index.html");
+    }
+}
+
+verificarSessao();
+window.addEventListener("pageshow", verificarSessao);
+
 </script>
 
 <h1>Cadastrar Projeto</h1>
 
 <p>
-    <label for="txtNomeProjeto">Nome do Projeto:</label>
-    <br>
+    <label for="txtNomeProjeto">Nome do Projeto:</label><br>
     <input type="text" id="txtNomeProjeto" autofocus>
 </p>
 
 <p>
-    <label for="txtRegiaoCorpo">Região do Corpo:</label>
-    <br>
+    <label for="txtRegiaoCorpo">Região do Corpo:</label><br>
     <input type="text" id="txtRegiaoCorpo">
 </p>
 
 <p>
-    <label for="txtEstilo">Estilo da Tatuagem:</label>
-    <br>
+    <label for="txtEstilo">Estilo da Tatuagem:</label><br>
     <input type="text" id="txtEstilo">
 </p>
 
 <p>
-    <label for="txtTatuador">Nome do Tatuador:</label>
-    <br>
+    <label for="txtTatuador">Nome do Tatuador:</label><br>
     <input type="text" id="txtTatuador">
 </p>
 
 <p>
-    <label for="txtSessoes">Quantidade de Sessões:</label>
-    <br>
-    <input type="text" id="txtSessoes">
+    <label for="txtData">Data da Primeira Sessão:</label><br>
+    <input type="date" id="txtData">
 </p>
 
 <p>
-    <label for="txtValorInvestido">Valor Investido (R$):</label>
-    <br>
-    <input type="text" id="txtValorInvestido">
+    <label for="txtValor">Valor da Primeira Sessão (R$):</label><br>
+    <input type="text" id="txtValor">
+</p>
+
+<p>
+    <label for="txtObservacao">Observação:</label><br>
+    <input type="text" id="txtObservacao">
+</p>
+
+<p>
+    <label for="txtDuracao">Duração:</label><br>
+    <input type="text" id="txtDuracao" placeholder="Ex.: 6 horas">
 </p>
 
 <p id="txtMensagem"></p>
 
 <p>
-    <button type="button"
-            onclick="history.back()">
+    <button type="button" onclick="history.back()">
         Retornar
     </button>
 
-    <button type="button"
-            onclick="cadastrarProjeto()">
+    <button type="button" onclick="cadastrarProjeto()">
         Gravar
     </button>
 </p>
@@ -81,36 +85,49 @@ function cadastrarProjeto(){
     let mensagem;
 
     if(document.getElementById("txtNomeProjeto").value == ""){
+
         mensagem = "Informe o nome do projeto.";
         document.getElementById("txtNomeProjeto").focus();
 
     }else if(document.getElementById("txtRegiaoCorpo").value == ""){
+
         mensagem = "Informe a região do corpo.";
         document.getElementById("txtRegiaoCorpo").focus();
 
     }else if(document.getElementById("txtEstilo").value == ""){
+
         mensagem = "Informe o estilo da tatuagem.";
         document.getElementById("txtEstilo").focus();
 
     }else if(document.getElementById("txtTatuador").value == ""){
+
         mensagem = "Informe o nome do tatuador.";
         document.getElementById("txtTatuador").focus();
 
-    }else if(document.getElementById("txtSessoes").value == ""){
-        mensagem = "Informe a quantidade de sessões.";
-        document.getElementById("txtSessoes").focus();
+    }else if(document.getElementById("txtData").value == ""){
 
-    }else if(isNaN(document.getElementById("txtSessoes").value)){
-        mensagem = "A quantidade de sessões deve ser numérica.";
-        document.getElementById("txtSessoes").focus();
+        mensagem = "Informe a data da primeira sessão.";
+        document.getElementById("txtData").focus();
 
-    }else if(document.getElementById("txtValorInvestido").value == ""){
-        mensagem = "Informe o valor investido.";
-        document.getElementById("txtValorInvestido").focus();
+    }else if(document.getElementById("txtValor").value == ""){
 
-    }else if(isNaN(document.getElementById("txtValorInvestido").value)){
-        mensagem = "O valor investido deve ser numérico.";
-        document.getElementById("txtValorInvestido").focus();
+        mensagem = "Informe o valor da primeira sessão.";
+        document.getElementById("txtValor").focus();
+
+    }else if(isNaN(document.getElementById("txtValor").value)){
+
+        mensagem = "O valor deve ser numérico.";
+        document.getElementById("txtValor").focus();
+
+    }else if(document.getElementById("txtObservacao").value == ""){
+
+        mensagem = "Informe uma observação.";
+        document.getElementById("txtObservacao").focus();
+
+    }else if(document.getElementById("txtDuracao").value == ""){
+
+        mensagem = "Informe a duração da sessão.";
+        document.getElementById("txtDuracao").focus();
 
     }else{
 
@@ -126,16 +143,22 @@ function cadastrarProjeto(){
 
             document.getElementById("txtTatuador").value,
 
-            Number(document.getElementById("txtSessoes").value),
+            document.getElementById("txtData").value,
 
-            Number(document.getElementById("txtValorInvestido").value)
+            Number(document.getElementById("txtValor").value),
+
+            document.getElementById("txtObservacao").value,
+
+            document.getElementById("txtDuracao").value
 
         );
 
         mensagem = "Projeto cadastrado com sucesso!";
+
     }
 
-    document.getElementById("txtMensagem").innerHTML = "<b>" + mensagem + "</b>";
+    document.getElementById("txtMensagem").innerHTML =
+        "<b>" + mensagem + "</b>";
 
 }
 
@@ -144,4 +167,5 @@ function cadastrarProjeto(){
 </div>
 
 </body>
+</html>
 </html>

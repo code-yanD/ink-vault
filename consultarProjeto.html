@@ -8,91 +8,102 @@
 </head>
 
 <body>
-    <div class="container">
 
-        <script>
-            function verificarSessao() {
-                if (sessionStorage.getItem("email") == null) {
-                    location.replace("index.html");
-                }
-            }
+<div class="container">
 
-            verificarSessao();
-            window.addEventListener("pageshow", verificarSessao);
-        </script>
+<script>
 
-        <h1>Consultar Projeto</h1>
+function verificarSessao(){
 
-        <p>
-            <label for="txtNomeProjeto">Nome do Projeto:</label>
-            <br>
-            <input type="text" id="txtNomeProjeto" disabled>
-        </p>
+    if(sessionStorage.getItem("email") == null){
+        location.replace("index.html");
+    }
 
-        <p>
-            <label for="txtRegiaoCorpo">Região do Corpo:</label>
-            <br>
-            <input type="text" id="txtRegiaoCorpo" disabled>
-        </p>
+}
 
-        <p>
-            <label for="txtEstilo">Estilo da Tatuagem:</label>
-            <br>
-            <input type="text" id="txtEstilo" disabled>
-        </p>
+verificarSessao();
+window.addEventListener("pageshow", verificarSessao);
 
-        <p>
-            <label for="txtTatuador">Tatuador:</label>
-            <br>
-            <input type="text" id="txtTatuador" disabled>
-        </p>
+</script>
 
-        <p>
-            <label for="txtSessoes">Quantidade de Sessões:</label>
-            <br>
-            <input type="text" id="txtSessoes" disabled>
-        </p>
+<h1>Consultar Projeto</h1>
 
-        <p>
-            <label for="txtValorInvestido">Valor Investido (R$):</label>
-            <br>
-            <input type="text" id="txtValorInvestido" disabled>
-        </p>
+<p>
+    <label for="txtNomeProjeto">Nome do Projeto:</label><br>
+    <input type="text" id="txtNomeProjeto" disabled>
+</p>
 
-        <p id="txtMensagem"></p>
+<p>
+    <label for="txtRegiaoCorpo">Região do Corpo:</label><br>
+    <input type="text" id="txtRegiaoCorpo" disabled>
+</p>
 
-        <p>
-            <button type="button" onclick="history.back()" autofocus>
-                Retornar
-            </button>
-        </p>
+<p>
+    <label for="txtEstilo">Estilo da Tatuagem:</label><br>
+    <input type="text" id="txtEstilo" disabled>
+</p>
 
-        <script>
+<p>
+    <label for="txtTatuador">Tatuador:</label><br>
+    <input type="text" id="txtTatuador" disabled>
+</p>
 
-            if(sessionStorage.getItem("nomeProjeto") == null){
+<p>
+    <label for="txtSessoes">Sessões Realizadas:</label><br>
+    <input type="text" id="txtSessoes" disabled>
+</p>
 
-                document.getElementById("txtMensagem").innerHTML =
-                    "<b>Projeto ainda não cadastrado.</b>";
+<p>
+    <label for="txtValorInvestido">Valor Total Investido (R$):</label><br>
+    <input type="text" id="txtValorInvestido" disabled>
+</p>
 
-            }else{
+<p id="txtMensagem"></p>
 
-                const projeto = new ProjetoTattoo();
+<p>
+    <button type="button" onclick="history.back()" autofocus>
+        Retornar
+    </button>
+</p>
 
-                projeto.coletarDados();
+<script>
 
-                let dados = projeto.getDados();
+if(sessionStorage.getItem("nomeProjeto") == null){
 
-                document.getElementById("txtNomeProjeto").value = dados.nomeProjeto;
-                document.getElementById("txtRegiaoCorpo").value = dados.regiaoCorpo;
-                document.getElementById("txtEstilo").value = dados.estilo;
-                document.getElementById("txtTatuador").value = dados.tatuador;
-                document.getElementById("txtSessoes").value = dados.sessoes;
-                document.getElementById("txtValorInvestido").value = dados.valorInvestido;
+    document.getElementById("txtMensagem").innerHTML =
+        "<b>Projeto ainda não cadastrado.</b>";
 
-            }
+}else{
 
-        </script>
+    const projeto = new ProjetoTattoo();
 
-    </div>
+    projeto.coletarDados();
+
+    let dados = projeto.getDados();
+
+    document.getElementById("txtNomeProjeto").value =
+        dados.nomeProjeto;
+
+    document.getElementById("txtRegiaoCorpo").value =
+        dados.regiaoCorpo;
+
+    document.getElementById("txtEstilo").value =
+        dados.estilo;
+
+    document.getElementById("txtTatuador").value =
+        dados.tatuador;
+
+    document.getElementById("txtSessoes").value =
+        dados.sessoes;
+
+    document.getElementById("txtValorInvestido").value =
+        dados.valorInvestido;
+
+}
+
+</script>
+
+</div>
+
 </body>
 </html>
